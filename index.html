@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Banana Wolf Clicker</title>
+<style>
+    body {
+        background: #7de3e6;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding-top: 40px;
+        color: #333;
+    }
+
+    h1 {
+        font-size: 48px;
+        margin-bottom: 10px;
+    }
+
+    #wolf {
+        width: 300px;
+        cursor: pointer;
+        transition: transform 0.1s ease;
+        user-select: none;
+    }
+
+    #wolf:active {
+        transform: scale(1.15);
+    }
+
+    #count {
+        font-size: 40px;
+        margin-top: 20px;
+        font-weight: bold;
+    }
+
+    #shop {
+        margin-top: 40px;
+        display: inline-block;
+        text-align: left;
+        background: rgba(255,255,255,0.7);
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .item {
+        margin-bottom: 15px;
+    }
+
+    button {
+        padding: 8px 15px;
+        font-size: 16px;
+        border: none;
+        background: gold;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    button:hover {
+        background: orange;
+    }
+
+    #achievements {
+        margin-top: 30px;
+        font-size: 20px;
+        min-height: 30px;
+    }
+
+    #level {
+        margin-top: 10px;
+        font-size: 24px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<h1>🍌🐺 Banana Wolf Clicker</h1>
+
+<!-- Banana Wolf image using Google Drive thumbnail link -->
+<img id="wolf" 
+     src="https://drive.google.com/thumbnail?id=1sOw_h0CWWu4fiT-fzhn4uTGuhOZ5uSQK&sz=w1000"
+     alt="Banana Wolf">
+
+<div id="count">0 Bananas</div>
+<div id="level">Level 1</div>
+
+<div id="shop">
+    <h2>Shop</h2>
+
+    <div class="item">
+        <button id="upgradeClick">Upgrade Click (Cost: 50)</button>
+    </div>
+
+    <div class="item">
+        <button id="buyAuto">Buy Auto‑Clicker (Cost: 200)</button>
+    </div>
+
+    <div class="item">
+        <button id="buyMega">Buy Mega Wolf (Cost: 1000)</button>
+    </div>
+</div>
+
+<div id="achievements"></div>
+
+<script>
+    let bananas = 0;
+    let clickPower = 1;
+    let upgradeCost = 50;
+
+    let autoClickers = 0;
+    let autoCost = 200;
+
+    let megaWolves = 0;
+    let megaCost = 1000;
+
+    let level = 1;
+
+    const wolf = document.getElementById("wolf");
+    const count = document.getElementById("count");
+    const levelDisplay = document.getElementById("level");
+    const achievements = document.getElementById("achievements");
+
+    const upgradeClick = document.getElementById("upgradeClick");
+    const buyAuto = document.getElementById("buyAuto");
+    const buyMega = document.getElementById("buyMega");
+
+    function updateDisplay() {
+        count.textContent = bananas + " Bananas";
+        levelDisplay.textContent = "Level " + level;
+    }
+
+    function checkAchievements() {
+        if (bananas >= 100 && !window.ach100) {
+            achievements.textContent = "🏆 Achievement: 100 Bananas!";
+            window.ach100 = true;
+        }
+        if (bananas >= 1000 && !window.ach1000) {
+            achievements.textContent = "🏆 Achievement: 1000 Bananas!";
+            window.ach1000 = true;
+        }
+    }
+
+    function levelUp() {
+        let newLevel = Math.floor(bananas / 500) + 1;
+        if (newLevel > level) {
+            level = newLevel;
+            achievements.textContent = "⭐ Banana Wolf leveled up!";
+        }
+    }
+
+    wolf.onclick = () => {
+        bananas += clickPower;
+        updateDisplay();
+        checkAchievements();
+        levelUp();
+    };
+
+    upgradeClick.onclick = () => {
+        if (bananas >= upgradeCost) {
+            bananas -= upgradeCost;
+            clickPower++;
+            upgradeCost = Math.floor(upgradeCost * 1.8);
+            upgradeClick.textContent = "Upgrade Click (Cost: " + upgradeCost + ")";
+            achievements.textContent = "💪 Click power increased!";
+            updateDisplay();
+        }
+    };
+
+    buyAuto.onclick = () => {
+        if (bananas >= autoCost) {
+            bananas -= autoCost;
+            autoClickers++;
+            autoCost = Math.floor(autoCost * 1.8);
+            buyAuto.textContent = "Buy Auto‑Clicker (Cost: " + autoCost + ")";
+            achievements.textContent = "🤖 Auto‑clicker purchased!";
+            updateDisplay();
+        }
+    };
+
+    buyMega.onclick = () => {
+        if (bananas >= megaCost) {
+            bananas -= megaCost;
+            megaWolves++;
+            megaCost = Math.floor(megaCost * 2);
+            buyMega.textContent = "Buy Mega Wolf (Cost: " + megaCost + ")";
+            achievements.textContent = "🐺 Mega Wolf joins the pack!";
+            updateDisplay();
+        }
+    };
+
+    // Auto‑clicker loop
+    setInterval(() => {
+        bananas += autoClickers;
+        bananas += megaWolves * 5;
+        updateDisplay();
+        checkAchievements();
+        levelUp();
+    }, 1000);
+</script>
+
+</body>
+</html>
